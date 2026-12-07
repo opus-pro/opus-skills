@@ -71,7 +71,6 @@ opusclip project create --url "https://youtube.com/watch?v=..." --durations "30,
 | `--durations` | Target clip lengths in seconds, e.g. `"30,60,90"`. Optional — omit to let OpusClip choose. Only applies to a clipping run (not with `--skip-slicing` / `--skip-curate`). |
 | `--model` | `ClipBasic` (talking-head) or `ClipAnything` (diverse) |
 | `--prompt` | Custom clipping prompt (ClipAnything only) |
-| `--keywords` | Comma-separated topic keywords (ClipBasic only) |
 | `--aspect` | `portrait` (default), `landscape`, `square` |
 | `--range-start` / `--range-end` | Clip only a portion (seconds) |
 | `--template` | Brand template ID |
@@ -411,7 +410,7 @@ Generate AI-designed YouTube thumbnails from a source video. Results are downloa
 
 ```bash
 opusclip thumbnail create --url "https://youtube.com/watch?v=..."
-opusclip thumbnail create --url URL --reference ./face.png --prompt "bold red text 'EPIC'" --output ./thumbs/
+opusclip thumbnail create --url URL --reference ./face.png --output ./thumbs/
 ```
 
 | Flag | Description |
@@ -419,10 +418,9 @@ opusclip thumbnail create --url URL --reference ./face.png --prompt "bold red te
 | `--url` | (required) Source video URL — same sources as `project create` (`sourceUri`). |
 | `--reference` | Optional local image to reference (face, brand asset). Uploaded via `/upload-links-v2` `usecase: FreeToolMedia`. |
 | `--mask` | Optional local image used as a mask. Same upload flow. |
-| `--prompt` | Optional text prompt steering the design (style, copy). |
 | `--output` | Output directory for downloaded PNGs (default: `/tmp/opusclip-thumbnails-{jobId}/`). |
 
-The command POSTs to `/generative-jobs` with `jobType: thumbnail`, polls `GET /generative-jobs/{jobId}` every 5s, and downloads each `result.generatedThumbnailUris[]` into the output directory (opens it automatically on macOS).
+The command POSTs to `/generative-jobs` with `jobType: thumbnail`, polls `GET /generative-jobs/{jobId}` every 5s, and downloads each `result.generatedThumbnailUris[]` into the output directory (opens it automatically on macOS). There is no `--prompt`: the thumbnail job writes its own design prompt, so steer the result with `--reference` / `--mask` instead.
 
 Error codes:
 - `403` — not on Pro/Enterprise, or the thumbnail jobType isn't exposed for your account.
